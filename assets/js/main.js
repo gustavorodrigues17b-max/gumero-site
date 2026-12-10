@@ -11,7 +11,7 @@ for(let k=0;k<3;k++){const p=document.createElement('i');p.textContent='.';pb.ap
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>setInterval(()=>{
   const a=ems[k];k=(k+1)%ems.length;const b=ems[k];
   a.classList.remove('on');a.classList.add('fora');ics[(k+ems.length-1)%ems.length].classList.remove('on');ics[k].classList.add('on');larg();b.classList.remove('fora');b.classList.add('on');
-  setTimeout(()=>a.classList.remove('fora'),550)},2400),2300);}
+  setTimeout(()=>a.classList.remove('fora'),500)},1800),2300);}
 
 // Fundo: luz que segue o ponteiro e anéis no clique (só CSS na GPU)
 // Limites: um efeito a cada 100 ms, no máximo 20 anéis vivos, e nada disso com movimento reduzido.
