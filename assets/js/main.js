@@ -1,6 +1,6 @@
-// Letras do "Aguarde" entram uma a uma e depois ondulam
+// Letras do "Em breve" entram uma a uma e depois brilham
 const ag=document.querySelector('.aguarde');
-[...'Aguarde'].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.setAttribute('aria-hidden','true');s.style.animationDelay=(1.4+i*.05)+'s,'+(2.1+i*.12)+'s';ag.appendChild(s)});
+[...'Em\u00a0breve'].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.setAttribute('aria-hidden','true');s.style.animationDelay=(1.4+i*.05)+'s,'+(2.1+i*.12)+'s';ag.appendChild(s)});
 const pb=document.createElement('b');pb.setAttribute('aria-hidden','true');ag.appendChild(pb);
 for(let k=0;k<3;k++){const p=document.createElement('i');p.textContent='.';pb.appendChild(p)}
 
