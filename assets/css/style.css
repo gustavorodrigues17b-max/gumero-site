@@ -42,4 +42,4 @@ main{position:relative;height:100%;display:flex;flex-direction:column;align-item
 .aguarde i:nth-of-type(3){animation-delay:2s,2.6s}
 @keyframes ponto{0%,100%{opacity:.25}50%{opacity:1}}
 @media (max-width:480px){.aguarde{letter-spacing:.45em;padding-left:.45em}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+@media (prefers-reduced-motion:reduce){.grade,.logo{animation:none}}

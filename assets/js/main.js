@@ -8,14 +8,14 @@ for(let k=0;k<3;k++){const p=document.createElement('i');p.textContent='.';pb.ap
 {const tr=document.getElementById('troca'),ems=[...tr.querySelectorAll('em')];let k=0;
  const ics=[...document.querySelectorAll('#icone svg')];
  const larg=()=>{tr.style.width=Math.ceil(ems[k].getBoundingClientRect().width)+1+'px'};larg();addEventListener('resize',larg);document.fonts&&document.fonts.ready.then(larg);
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>setInterval(()=>{
+ setTimeout(()=>setInterval(()=>{
   const a=ems[k];k=(k+1)%ems.length;const b=ems[k];
   a.classList.remove('on');a.classList.add('fora');ics[(k+ems.length-1)%ems.length].classList.remove('on');ics[k].classList.add('on');larg();b.classList.remove('fora');b.classList.add('on');
   setTimeout(()=>a.classList.remove('fora'),500)},1800),2300);}
 
 // Fundo: luz que segue o ponteiro e anéis no clique (só CSS na GPU)
-// Limites: um efeito a cada 100 ms, no máximo 20 anéis vivos, e nada disso com movimento reduzido.
-{const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Limites: um efeito a cada 100 ms e no máximo 20 anéis vivos.
+{const calmo=false; // a página anima sempre; com movimento reduzido só param a grade e a flutuação (CSS)
  const luz=document.getElementById('luz');let x=innerWidth/2,y=innerHeight*.45,tx=x,ty=y,anda=false;
  const INTERVALO=100,MAX_ANEIS=20,VIDA=1600;let ultimo=0,vivos=0;
  function passo(){x+=(tx-x)*.12;y+=(ty-y)*.12;luz.style.transform=`translate(${x}px,${y}px)`;
