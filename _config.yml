@@ -4,3 +4,5 @@ include:
 exclude:
   - SECURITY.md
   - README.md
+  - CNAME
+  - cloudflare
