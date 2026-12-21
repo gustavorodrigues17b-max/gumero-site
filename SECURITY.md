@@ -31,18 +31,8 @@ O GitHub Pages não deixa configurar cabeçalhos HTTP. A CSP em `<meta>` funcion
 (proteção contra clickjacking) só vale como cabeçalho, e HSTS, `X-Frame-Options`, `X-Content-Type-Options` e
 `Permissions-Policy` não têm versão em `<meta>`. Eles dependem de um serviço à frente do site, como o Cloudflare.
 
-Cabeçalhos a configurar lá:
-
-```
-Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'
-Strict-Transport-Security: max-age=300
-X-Frame-Options: DENY
-X-Content-Type-Options: nosniff
-Referrer-Policy: no-referrer
-Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()
-Cross-Origin-Opener-Policy: same-origin
-Cross-Origin-Resource-Policy: same-origin
-```
+Os cabeçalhos estão prontos em `cloudflare/_headers` e passam a valer quando o site for servido pelo Cloudflare
+Pages (comando `node .github/scripts/montar-site.mjs`, pasta de saída `dist`).
 
 - **HSTS em etapas:** 300 segundos, depois 1 dia, 30 dias e 1 ano, com pelo menos uma semana estável entre as
   três últimas. Sem `includeSubDomains` e sem `preload` até todos os subdomínios serem validados.
@@ -51,7 +41,7 @@ Cross-Origin-Resource-Policy: same-origin
 ## Manutenção
 
 - Rodar antes de publicar: `node .github/scripts/verificar-site.mjs`
-- Mudou a CSP em `index.html`? Atualize também o script de verificação e o cabeçalho no Cloudflare, se já existir.
+- Mudou a CSP em `index.html`? Atualize também o script de verificação e `cloudflare/_headers`.
 - Renovar `Expires` em `.well-known/security.txt` uma vez por ano (a verificação avisa).
 - No lançamento, ao retirar o `noindex`, retire também a regra correspondente no script.
 

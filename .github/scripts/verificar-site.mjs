@@ -10,12 +10,13 @@ const exige = (ok, msg) => { if (!ok) erros.push(msg); };
 const arquivos = readdirSync(raiz, { recursive: true, withFileTypes: true })
   .filter(f => f.isFile())
   .map(f => relative(raiz, join(f.parentPath, f.name)).split(sep).join('/'))
-  .filter(f => !f.startsWith('.git/'));
+  .filter(f => !/^(\.git|dist)\//.test(f));
 const ler = f => readFileSync(join(raiz, f), 'utf8');
 
 // 1. Só entram no repositório (público) os tipos de arquivo que o site usa.
 const permitidos = [
   /^(index\.html|CNAME|SECURITY\.md|README\.md|_config\.yml|\.gitignore)$/,
+  /^cloudflare\/_headers$/,
   /^\.well-known\/security\.txt$/,
   /^\.github\/(dependabot\.yml|workflows\/[\w-]+\.yml|scripts\/[\w-]+\.mjs)$/,
   /^assets\/[\w\/-]+\.(css|js|svg|png|woff2)$/,
@@ -49,6 +50,16 @@ for (const n of Object.keys(diretivas)) exige(n in esperado, `CSP: diretiva não
 exige(html.indexOf('Content-Security-Policy') < html.search(/<(link|script|style)\b/), 'a CSP precisa vir antes de qualquer recurso');
 exige(/<meta name="robots" content="noindex">/.test(html), 'noindex removido (o site está em pré-lançamento)');
 exige(/<meta name="referrer" content="no-referrer">/.test(html), 'política de referrer removida');
+
+// Cabeçalhos do Cloudflare: a mesma CSP da página, mais o bloqueio de clickjacking.
+const cab = Object.fromEntries(ler('cloudflare/_headers').split('\n').map(l => l.match(/^  ([\w-]+): (.+)$/)).filter(Boolean).map(m => [m[1], m[2]]));
+const lista = s => (s ?? '').split(';').map(d => d.trim()).filter(Boolean).sort().join(';');
+exige(lista(cab['Content-Security-Policy']) === lista(`${csp};frame-ancestors 'none'`), 'CSP do cabeçalho diferente da CSP da página');
+exige(cab['X-Frame-Options'] === 'DENY', 'X-Frame-Options deveria ser DENY');
+exige(cab['X-Content-Type-Options'] === 'nosniff', 'X-Content-Type-Options deveria ser nosniff');
+exige(cab['Referrer-Policy'] === 'no-referrer', 'Referrer-Policy deveria ser no-referrer');
+exige(/^max-age=\d+$/.test(cab['Strict-Transport-Security'] ?? ''), 'HSTS só com max-age, sem includeSubDomains nem preload');
+exige('Permissions-Policy' in cab, 'Permissions-Policy ausente');
 
 // 4. Nada embutido nem carregado de fora.
 exige(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), 'script embutido no HTML');
