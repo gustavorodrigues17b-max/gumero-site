@@ -1,0 +1,6 @@
+# GitHub Pages: o que publicar e o que deixar fora do site.
+include:
+  - .well-known
+exclude:
+  - SECURITY.md
+  - README.md
